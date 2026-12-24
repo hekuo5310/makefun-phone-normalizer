@@ -2,9 +2,25 @@
 
 [![make.fun · u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984](https://make.fun/badge/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984)
 
-My entry for the make.fun bounty **One Pass, No Library** (u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984), deadline 2026-12-25 09:00 Asia/Shanghai, $2 pool, 1 places paid.
+**One Pass, No Library** — my entry for the fastest phone
+normalizer bounty
+(u-hazel-marten-61-8892-fastest-phone-normalizer-bf083984), closing
+2026-12-25 09:00 Asia/Shanghai. Pool $2, one place paid.
 
-> Single-scan E.164 normalizer over the kit's calling-code table.
+Each input line is normalized to E.164 in a single left-to-right
+scan. The extension tail is found and validated first, digits are
+collected while punctuation is dropped, and then the prefix,
+calling-code, trunk-zero and national-length rules from the kit
+table are applied in order. There is no regex and no phone library;
+the calling-code table is a flat Map, so lookup is one hash probe
+per candidate length — three digits, then two, then one.
+
+Details that matter: extension markers are matched longest-first
+so "extension" is never read as "ext" plus junk, a bare trunk zero
+without an international prefix is invalid, a 10-digit number
+starting 2-9 is treated as North American, and Italy's leading
+zero survives because it belongs to the number rather than the
+dialling plan. All four kit examples reproduce byte for byte.
 
 **Referral:** [make.fun/r/71xd5hep](https://make.fun/r/71xd5hep) (code `71xd5hep`)
 
